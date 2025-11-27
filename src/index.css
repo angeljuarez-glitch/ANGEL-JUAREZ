@@ -1,0 +1,245 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    /* STRICTLY LIGHT BACKGROUND */
+    @apply bg-[#EFF1F5] text-slate-700 font-sans antialiased min-h-screen selection:bg-vision-primary selection:text-white;
+    background-image: linear-gradient(135deg, #F0F4F8 0%, #E2E8F0 100%);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-semibold text-slate-800;
+  }
+
+  p, span, div, label, input, button, textarea, select, li {
+    @apply text-slate-600;
+  }
+
+  a {
+    @apply text-slate-700 hover:text-vision-primary transition-colors no-underline;
+  }
+
+  /* DROPDOWN OPTION STYLING - EDITORIAL AQUA/GREEN GRADIENT */
+  select option {
+    @apply bg-white/95 text-slate-600 py-2;
+  }
+  
+  select option:checked,
+  select option:hover, 
+  select option:focus, 
+  select option:active {
+    /* Aqua to Green Gradient Highlight */
+    background: linear-gradient(135deg, #CFFAFE 0%, #D1FAE5 100%) !important;
+    color: #0f766e !important; /* Deep Teal Text for Contrast */
+    font-weight: bold;
+    font-family: 'Lato', sans-serif;
+  }
+}
+
+@layer components {
+  /* 
+     3D GLASS PANEL - PRO
+     Refined: Lighter, translucent, pastel accents, Apple TV aesthetic
+  */
+  .glass-panel {
+    @apply bg-gradient-to-br from-white/80 via-white/60 to-vision-mint/10
+           backdrop-blur-[80px] saturate-[130%]
+           border border-white/50
+           shadow-[0_30px_60px_-12px_rgba(103,232,249,0.15),0_0_0_1px_rgba(255,255,255,0.5),inset_0_1px_1px_rgba(255,255,255,0.9)]
+           rounded-[3rem] 
+           transition-all duration-500;
+  }
+
+  /* 
+     FLOATING PANEL - APPLE TV AESTHETIC
+     Pronounced frosted glass, higher contrast blur, floating elevation shadow
+  */
+  .floating-panel {
+    @apply bg-white/70 
+           backdrop-blur-[90px] saturate-[150%]
+           border border-white/50
+           shadow-[0_25px_60px_-15px_rgba(103,116,139,0.15)]
+           rounded-[2.5rem]
+           transition-all duration-500;
+  }
+  
+  /* 
+     3D GLASS CARD - PRO
+     Translucent, iridescent pastel mint/aqua tint on hover
+  */
+  .glass-card {
+    @apply bg-gradient-to-br from-white/80 via-white/50 to-vision-mint/5
+           backdrop-blur-2xl
+           border border-white/50
+           shadow-dreamy-card
+           rounded-2xl 
+           hover:-translate-y-1.5 
+           hover:shadow-[20px_20px_50px_rgba(103,232,249,0.2),-15px_-15px_40px_rgba(255,255,255,1)]
+           hover:bg-gradient-to-br hover:from-white/90 hover:via-white/60 hover:to-vision-soft/40
+           hover:border-white/80
+           transition-all duration-300 ease-out;
+  }
+  
+  /* 
+     3D INSET INPUT - PRO
+     Refined: Pronounced Iridescent Shimmer, Increased Blur, Translucent Borders
+  */
+  .glass-input {
+    @apply bg-white/25
+           backdrop-blur-2xl
+           border border-white/40
+           rounded-2xl px-5 py-3.5 
+           shadow-[inset_2px_2px_8px_rgba(203,213,225,0.35),inset_-2px_-2px_8px_rgba(255,255,255,0.85)]
+           text-slate-700 font-medium
+           placeholder:text-slate-400
+           outline-none
+           transition-all duration-500 ease-out
+           
+           /* Hover: Iridescent Shimmer */
+           hover:bg-gradient-to-tr hover:from-white/50 hover:via-vision-soft/50 hover:to-vision-mint/30
+           hover:backdrop-blur-3xl
+           hover:border-white/70
+           hover:shadow-[inset_2px_2px_5px_rgba(203,213,225,0.25),inset_-2px_-2px_5px_#ffffff,0_8px_20px_-4px_rgba(103,232,249,0.25)]
+           
+           /* Focus */
+           focus:bg-white/90
+           focus:border-vision-primary/50
+           focus:shadow-[inset_3px_3px_8px_rgba(203,213,225,0.4),inset_-3px_-3px_8px_#ffffff,0_0_0_3px_rgba(103,232,249,0.2)]
+           focus:ring-0;
+  }
+}
+
+@layer utilities {
+  .animate-slow-pulse {
+    animation: slowPulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  .animate-slow-pulse-delay {
+    animation: slowPulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    animation-delay: 4s;
+  }
+  @keyframes slowPulse {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 0.3; transform: scale(1.05); }
+  }
+
+  /* Wave Animation */
+  .animate-wave-slow {
+    animation: waveDrift 25s linear infinite;
+  }
+  .animate-wave-medium {
+    animation: waveDrift 15s linear infinite reverse;
+  }
+  .animate-wave-fast {
+    animation: waveDrift 10s linear infinite;
+  }
+
+  @keyframes waveDrift {
+    0% { transform: translateX(0) translateY(0); }
+    25% { transform: translateX(-20px) translateY(5px); }
+    50% { transform: translateX(-40px) translateY(0); }
+    75% { transform: translateX(-20px) translateY(-5px); }
+    100% { transform: translateX(0) translateY(0); }
+  }
+}
+
+/* Custom Scrollbar - Silver & Pastel */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent; 
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(203, 213, 225, 0.8); 
+  border-radius: 9999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #67E8F9; /* Pastel Aqua Hover */
+}
+
+/* PRINT STYLES - STRICTLY PRESERVED */
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0;
+  }
+
+  html, body {
+    height: auto !important;
+    overflow: visible !important;
+    background: white !important;
+  }
+
+  body, #root, #root > div {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print, .no-print * {
+    display: none !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  .print-container {
+    display: block !important;
+    width: 215.9mm !important;
+    max-width: 215.9mm !important;
+    margin: 0 auto !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    background: white !important;
+  }
+
+  .page-break {
+    display: block !important;
+    position: relative !important;
+    width: 215.9mm !important;
+    height: 279.4mm !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    overflow: hidden !important; 
+    border: none !important; 
+    background: white !important;
+    margin: 0 !important;
+    padding: 15mm !important;
+    box-sizing: border-box !important;
+  }
+
+  h1, h2, h3, h4, h5, h6, p, span, div, td, th, li, a {
+    color: black !important;
+    text-shadow: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .text-red-600 {
+    color: #dc2626 !important;
+  }
+  .note-text {
+    color: #dc2626 !important;
+  }
+
+  .bg-brand-cyan {
+    background-color: #000000 !important;
+    color: white !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  * {
+    border-color: black !important; 
+  }
+  .border-brand-cyan {
+    border-color: #000000 !important;
+  }
+}
