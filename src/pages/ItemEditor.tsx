@@ -345,7 +345,7 @@ const ItemEditor: React.FC = () => {
     
     setIsGeneratingAi(true);
     try {
-        const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+        const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
         const categoryName = CATEGORIES.find(c => c.id === item.categoryId)?.name || 'Furniture';
         
         const prompt = `Write a professional, high-end interior design specification description for the following item:

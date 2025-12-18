@@ -524,7 +524,7 @@ const SpecItemPage: React.FC<{ item: Item; project: Project; id?: string }> = ({
 
       <div className="mt-1 text-[8px] text-black font-black text-right uppercase tracking-[0.2em] z-10 flex justify-end gap-2">
           {item.lastChangeType && <span>REV: {item.lastChangeType} •</span>}
-          <span>LAST MOD: {new Date(item.updatedAt).toLocaleDateString()</span>}
+          <span>LAST MOD: {new Date(item.updatedAt).toLocaleDateString()}</span>
       </div>
 
       <div className="mt-1 z-10 shrink-0 h-[15mm]">

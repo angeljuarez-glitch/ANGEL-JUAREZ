@@ -26,6 +26,14 @@ export default defineConfig(({ mode }) => {
       outDir: 'dist',
       assetsDir: 'assets',
       emptyOutDir: true,
+      rollupOptions: {
+        external: [
+          'pdfjs-dist',
+          'exceljs',
+          '@google/genai',
+          'jspdf'
+        ]
+      }
     }
   }
 })
